@@ -317,6 +317,7 @@ module "eks_managed_node_group" {
   cluster_auth_base64        = try(time_sleep.this[0].triggers["certificate_authority_data"], "")
   cluster_ip_family          = var.ip_family
   cluster_service_cidr       = try(time_sleep.this[0].triggers["service_cidr"], "")
+  additional_cluster_dns_ips = each.value.additional_cluster_dns_ips
   enable_bootstrap_user_data = each.value.enable_bootstrap_user_data
   pre_bootstrap_user_data    = each.value.pre_bootstrap_user_data
   post_bootstrap_user_data   = each.value.post_bootstrap_user_data

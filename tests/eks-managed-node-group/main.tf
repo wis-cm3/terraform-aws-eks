@@ -187,6 +187,11 @@ module "eks" {
         dedicated = "experimental:PreferNoSchedule"
         special = "true:NoSchedule"
       EOT
+      # IP addresses of additional DNS services for containers to use
+      additional_cluster_dns_ips = [
+        # Default link-local IP for node-local-dns
+        "169.254.20.10"
+      ]
     }
 
     # Use a custom AMI

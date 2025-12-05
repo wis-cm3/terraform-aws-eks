@@ -1284,6 +1284,7 @@ variable "eks_managed_node_groups" {
     }))
     # User data
     enable_bootstrap_user_data = optional(bool)
+    additional_cluster_dns_ips = optional(list(string))
     pre_bootstrap_user_data    = optional(string)
     post_bootstrap_user_data   = optional(string)
     bootstrap_extra_args       = optional(string)
