@@ -45,7 +45,7 @@ locals {
   }
   user_data_path = coalesce(var.user_data_template_path, local.ami_type_to_user_data_path[var.ami_type])
 
-  cluster_dns_ips = flatten(concat([try(cidrhost(var.cluster_service_cidr, 10), "")], var.additional_cluster_dns_ips))
+  cluster_dns_ips = flatten(concat(var.additional_cluster_dns_ips, [try(cidrhost(var.cluster_service_cidr, 10), "")]))
 
   user_data = var.create ? base64encode(templatefile(local.user_data_path,
     {
